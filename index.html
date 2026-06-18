@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FANSNET MAIL GENERATOR</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #1a73e8;
+    }
+    p {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    input, button {
+      padding: 10px;
+      width: 320px;
+      margin: 10px auto;
+      display: block;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      text-align: left;
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>FANSNET MAIL GENERATOR</h1>
+
+  <p>
+    Dengan <strong>FANSNET MAIL GENERATOR</strong>, anda bisa membuat beberapa alamat email baru yang ditautkan ke akun Google atau Hosting mail anda. <br>
+    Jadi Anda dapat mengarahkan email dari banyak alamat gmail yang berbeda ke kotak masuk email utama Anda. <br>
+    Website ini <strong>tidak mencatat</strong> alamat email Anda. <strong>FANSNET MAIL GENERATOR</strong> hanya membantu anda untuk membuat email palsu untuk keperluan tim internal.
+  </p>
+
+  <h2>Variasi Email Generator (Titik Setelah Huruf Pertama)</h2>
+  <input type="text" id="email" value="" />
+  <button onclick="generateEmails()">Generate</button>
+
+  <div id="result"></div>
+
+  <footer>
+    &copy; FansNet 2025
+  </footer>
+
+  <script>
+    function generateCombinationsAfterF(username) {
+      const prefix = username[0];
+      const body = username.slice(1);
+      const result = new Set();
+      const total = body.length;
+
+      for (let i = 0; i < (1 << (total - 1)); i++) {
+        let combination = '';
+        for (let j = 0; j < total; j++) {
+          combination += body[j];
+          if (j < total - 1 && (i & (1 << j))) {
+            combination += '.';
+          }
+        }
+        result.add(prefix + '.' + combination);
+        result.add(prefix + combination);
+      }
+
+      return Array.from(result).filter(e => !e.includes('..') && !e.endsWith('.') && !e.startsWith('.'));
+    }
+
+    function generateEmails() {
+      const input = document.getElementById('email').value.trim().toLowerCase();
+      if (!input.includes('@')) {
+        alert("Email tidak valid");
+        return;
+      }
+
+      const [username, domain] = input.split('@');
+      const variants = generateCombinationsAfterF(username).map(u => `${u}@${domain}`);
+      variants.sort((a, b) => a.length - b.length || a.localeCompare(b));
+
+      const listItems = variants.map((e, i) => `<li>${i + 1}. ${e}</li>`).join('');
+      document.getElementById('result').innerHTML = `<h3>${variants.length} kombinasi ditemukan:</h3><ul>${listItems}</ul>`;
+    }
+  </script>
+
+</body>
+</html>
